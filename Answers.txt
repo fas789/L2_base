@@ -1,0 +1,279 @@
+1.
+function hasTwoCubeSums(n) {
+  const results = new Map();
+
+  for (let a = 1; a ** 3 < n; a++) {
+    for (let b = a + 1; b ** 3 < n; b++) {
+      const sum = a ** 3 + b ** 3;
+      if (sum > n) break;
+      if (sum === n) {
+        if (!results.has(sum)) {
+          results.set(sum, []);
+        }
+        results.get(sum).push([a, b]);
+      }
+    }
+  }
+
+  if (results.has(n) && results.get(n).length >= 2) {
+    const pairs = results.get(n);
+    for (let i = 0; i < pairs.length; i++) {
+      for (let j = i + 1; j < pairs.length; j++) {
+        const [a, b] = pairs[i];
+        const [c, d] = pairs[j];
+        if (
+          a !== c && a !== d &&
+          b !== c && b !== d
+        ) {
+          return true;
+        }
+      }
+    }
+  }
+  return false;
+}
+2.
+function ipv4Parser(ip, mask) {
+  const ipOctets = ip.split('.').map(Number);
+  const maskOctets = mask.split('.').map(Number);
+
+  const networkOctets = [];
+  const hostOctets = [];
+
+  for (let i = 0; i < 4; i++) {
+    const networkOctet = ipOctets[i] & maskOctets[i];
+    const hostOctet = ipOctets[i] & (~maskOctets[i] & 0xFF);
+    networkOctets.push(networkOctet);
+    hostOctets.push(hostOctet);
+  }
+
+  const networkBlock = networkOctets.join('.');
+  const hostIdentifier = hostOctets.join('.');
+
+  return [networkBlock, hostIdentifier];
+}
+3.
+function whatCentury(year) {
+  const yearNum = parseInt(year, 10);
+  const century = Math.ceil(yearNum / 100);
+  
+  let suffix = 'th';
+  const lastTwoDigits = century % 100;
+  const lastDigit = century % 10;
+
+  if (lastTwoDigits !== 11 && lastTwoDigits !== 12 && lastTwoDigits !== 13) {
+    if (lastDigit === 1) suffix = 'st';
+    else if (lastDigit === 2) suffix = 'nd';
+    else if (lastDigit === 3) suffix = 'rd';
+  }
+
+  return century + suffix;
+}
+4.
+function findMissing(list) {
+  let diff1 = list[1] - list[0];
+  let diff2 = list[2] - list[1];
+
+  let diff;
+  if (diff1 === diff2) {
+    diff = diff1;
+  } else {
+    diff = Math.min(diff1, diff2);
+  }
+
+  for (let i = 0; i < list.length - 1; i++) {
+    if (list[i + 1] - list[i] !== diff) {
+      return list[i] + diff;
+    }
+  }
+}
+5.
+function primeFactors(n) {
+  const factors = [];
+  let divisor = 2;
+
+  while (n > 1) {
+    let count = 0;
+    while (n % divisor === 0) {
+      n = n / divisor;
+      count++;
+    }
+    if (count > 0) {
+      if (count === 1) {
+        factors.push(`(${divisor})`);
+      } else {
+        factors.push(`(${divisor}**${count})`);
+      }
+    }
+    divisor++;
+  }
+
+  return factors.join('');
+}
+6.
+function toWeirdCase(string) {
+  const words = string.split(' ');
+  
+  const transformedWords = words.map(word => {
+    return word.split('').map((char, index) => {
+      if (index % 2 === 0) {
+        return char.toUpperCase();
+      } else {
+        return char.toLowerCase();
+      }
+    }).join('');
+  });
+  return transformedWords.join(' ');
+}
+7.
+function wave(str) {
+  const result = [];
+
+  for (let i = 0; i < str.length; i++) {
+    if (str[i] === ' ') {
+      continue; 
+    }
+
+    const chars = str.split('');
+    chars[i] = chars[i].toUpperCase();
+    result.push(chars.join(''));
+  }
+
+  return result;
+}
+8.
+function expandedForm(num) {
+  const digits = num.toString().split('');
+  const length = digits.length;
+  const parts = [];
+
+  for (let i = 0; i < length; i++) {
+    const digit = digits[i];
+    if (digit !== '0') {
+      const zerosCount = length - i - 1;
+      const value = digit + '0'.repeat(zerosCount);
+      parts.push(value);
+    }
+  }
+  return parts.join(' + ');
+}
+9.
+function solution(str) {
+  const result = [];
+  for (let i = 0; i < str.length; i += 2) {
+    let pair = str.substring(i, i + 2);
+    if (pair.length === 1) {
+      pair += '_';
+    }
+    result.push(pair);
+  }
+  return result;
+}
+10.
+function bingo(ticket, win) {
+  let miniWins = 0;
+
+  for (let [str, num] of ticket) {
+    const hasMiniWin = [...str].some(char => char.charCodeAt(0) === num);
+    if (hasMiniWin) {
+      miniWins++;
+    }
+  }
+
+  return miniWins >= win ? 'Winner!' : 'Loser!';
+}
+11.
+function domainName(url) {
+  let domain = url.replace(/^(https?:\/\/)?(www\.)?/, '');
+  return domain.split('.')[0];
+}
+12.
+function longest(arr, n) {
+  const indexedArr = arr.map((str, index) => ({ str, index }));
+  
+  indexedArr.sort((a, b) => {
+    if (b.str.length !== a.str.length) {
+      return b.str.length - a.str.length; 
+    } else {
+      return a.index - b.index; 
+    }
+  });
+  
+  return indexedArr[n - 1].str;
+}
+13.
+function hexStringToRGB(hexString) {
+  
+  const hex = hexString.toLowerCase().replace('#', '');
+  
+  const r = parseInt(hex.slice(0, 2), 16);
+  const g = parseInt(hex.slice(2, 4), 16);
+  const b = parseInt(hex.slice(4, 6), 16);
+  
+  return { r, g, b };
+}
+14.
+function isCircleSorted(arr) {
+  if (arr.length <= 1) return true;
+
+  let breakCount = 0;
+
+  for (let i = 0; i < arr.length; i++) {
+    const current = arr[i];
+    const next = arr[(i + 1) % arr.length]; 
+
+    if (current > next) {
+      breakCount++;
+      if (breakCount > 1) return false; 
+    }
+  }
+  return true; 
+  }
+16.
+Array.prototype.square = function() {
+  return this.map(x => x * x);
+};
+
+Array.prototype.cube = function() {
+  return this.map(x => x * x * x);
+};
+
+Array.prototype.average = function() {
+  if (this.length === 0) return NaN;
+  return this.reduce((acc, x) => acc + x, 0) / this.length;
+};
+
+Array.prototype.sum = function() {
+  return this.reduce((acc, x) => acc + x, 0);
+};
+
+Array.prototype.even = function() {
+  return this.filter(x => x % 2 === 0);
+};
+
+Array.prototype.odd = function() {
+  return this.filter(x => x % 2 !== 0);
+};
+17.
+function cache(func) {
+  const cacheMap = new Map();
+
+  return function(...args) {
+    const key = JSON.stringify(args);
+    if (cacheMap.has(key)) {
+      return cacheMap.get(key);
+    } else {
+      const result = func.apply(this, args);
+      cacheMap.set(key, result);
+      return result;
+    }
+  };
+}
+18.
+function createPhoneNumber(numbers) {
+  if (numbers.length !== 10) {
+    throw new Error("Input array must contain exactly 10 integers.");
+  }
+
+  return `(${numbers.slice(0, 3).join('')}) ${numbers.slice(3, 6).join('')}-${numbers.slice(6).join('')}`;
+}
